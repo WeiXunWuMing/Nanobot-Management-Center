@@ -17,8 +17,8 @@ RUN apt-get update && \
     apt-get install -y --no-install-recommends git && \
     rm -rf /var/lib/apt/lists/*
 
-# Install nanobot from PyPI
-RUN pip install --no-cache-dir nanobot-ai[weixin]
+# Install nanobot with enabled channel SDKs
+RUN pip install --no-cache-dir nanobot-ai[weixin,wecom]
 
 # Copy WebUI build output
 COPY --from=webbuilder /src/nanobot/web/dist /usr/local/lib/python3.12/site-packages/nanobot/web/dist
